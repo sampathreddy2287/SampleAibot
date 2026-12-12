@@ -1,0 +1,22 @@
+<h2>Welcome {{username}}</h2>
+<a href="/profile">Profile</a> |
+<a href="/history">History</a> |
+<a href="/logout">Logout</a>
+
+<div id="chat"></div>
+<input id="msg">
+<button onclick="send()">Send</button>
+
+<script>
+function send(){
+fetch("/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:document.getElementById("msg").value})
+})
+.then(r=>r.json())
+.then(d=>{
+document.getElementById("chat").innerHTML += "<p><b>Bot:</b> "+d.reply+"</p>"
+})
+}
+</script>

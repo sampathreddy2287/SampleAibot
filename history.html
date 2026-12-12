@@ -1,0 +1,6 @@
+<h2>History</h2>
+{% for chat in chats %}
+<p><b>You:</b> {{chat[0]}}</p>
+<p><b>Bot:</b> {{chat[1]}}</p>
+{% endfor %}
+<a href="/chatpage">Back</a>
